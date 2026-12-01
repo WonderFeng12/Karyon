@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { PRODUCTS } from '../constants';
+import { PRODUCTS, COMPANY_CONTACT } from '../constants';
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -15,6 +15,8 @@ const ProductDetail: React.FC = () => {
       </div>
     );
   }
+
+  const whatsappHref = `${COMPANY_CONTACT.WHATSAPP_URL}?text=${encodeURIComponent(`Hello, I would like to inquire about ${product.name}.`)}`;
 
   return (
     <main className="max-w-[1280px] mx-auto px-6 py-8">
@@ -49,22 +51,16 @@ const ProductDetail: React.FC = () => {
           <div>
             <h1 className="text-3xl font-bold mb-2 text-slate-900 dark:text-white serif-title">{product.name}</h1>
             <p className="text-xl text-slate-500 dark:text-slate-400 mb-4">{product.collection}</p>
-            <div className="flex items-center gap-4 py-3 border-y border-slate-200 dark:border-slate-800">
-              <div className="flex text-gold">
-                {[1, 2, 3, 4, 5].map(s => <span key={s} className="material-symbols-outlined">star</span>)}
-              </div>
-              <span className="text-sm text-slate-500">2,400+ Bulk Units Exported</span>
-            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-slate-800">
               <p className="text-slate-500 text-xs font-semibold uppercase mb-1">Wholesale MOQ</p>
-              <p className="text-xl font-bold text-primary">500 Pieces</p>
+              <p className="text-lg font-bold text-primary">Inquire for specs</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-slate-800">
               <p className="text-slate-500 text-xs font-semibold uppercase mb-1">Lead Time</p>
-              <p className="text-xl font-bold text-primary">15-20 Days</p>
+              <p className="text-lg font-bold text-primary">Inquire for lead time</p>
             </div>
           </div>
 
@@ -75,11 +71,11 @@ const ProductDetail: React.FC = () => {
             </h3>
             <ul className="space-y-2 text-sm">
               {[
-                { label: 'Material', value: '100% High-Density Raschel' },
+                { label: 'Material', value: 'Raschel' },
                 { label: 'Weight', value: product.weight },
                 { label: 'Ply', value: product.ply },
                 { label: 'Size', value: product.size },
-                { label: 'Finish', value: 'Anti-static, Double-Brushed' }
+                { label: 'Finish', value: 'Inquire for specs' }
               ].map((spec, idx) => (
                 <li key={idx} className="flex justify-between py-2 border-b border-slate-200 dark:border-slate-800">
                   <span className="text-slate-500">{spec.label}</span>
@@ -90,19 +86,24 @@ const ProductDetail: React.FC = () => {
           </div>
 
           <div className="flex flex-col gap-3 pt-4">
-            <button className="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transition-all flex items-center justify-center gap-2">
+            <Link to="/contact" className="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transition-all flex items-center justify-center gap-2">
               <span className="material-symbols-outlined">request_quote</span>
               Inquiry for Wholesale Price
-            </button>
+            </Link>
             <div className="flex gap-3">
-              <button className="flex-1 border border-slate-300 dark:border-slate-700 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 border border-slate-300 dark:border-slate-700 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              >
                 <span className="material-symbols-outlined text-green-500">chat</span>
-                WhatsApp Agent
-              </button>
-              <button className="flex-1 border border-slate-300 dark:border-slate-700 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                WhatsApp
+              </a>
+              <Link to="/collections" className="flex-1 border border-slate-300 dark:border-slate-700 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                 <span className="material-symbols-outlined text-slate-500">download</span>
                 Full Catalog
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -126,9 +127,9 @@ const ProductDetail: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 gap-4">
             {[
-              { icon: 'format_paint', title: 'Bespoke Embroidery', desc: 'Custom logo and pattern embroidery for hotel chains.' },
-              { icon: 'inventory_2', title: 'Custom Packaging', desc: 'Branded heavy-duty PVC bags with gold-foil handles.' },
-              { icon: 'sell', title: 'Private Labeling', desc: 'Satin woven tags customized to your brand specs.' }
+              { icon: 'format_paint', title: 'Bespoke Embroidery', desc: 'Custom logo and pattern embroidery is available on request.' },
+              { icon: 'inventory_2', title: 'Custom Packaging', desc: 'Ask us about branded packaging options for your order.' },
+              { icon: 'sell', title: 'Private Labeling', desc: 'OEM/ODM and private-label orders are welcome. Inquire for details.' }
             ].map((opt, i) => (
               <div key={i} className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-dark flex gap-4 hover:border-gold/50 transition-colors">
                 <span className="material-symbols-outlined text-primary text-3xl">{opt.icon}</span>
@@ -153,31 +154,31 @@ const ProductDetail: React.FC = () => {
               <thead className="bg-slate-50 dark:bg-slate-800/50">
                 <tr>
                   <th className="px-6 py-4 font-bold">Feature</th>
-                  <th className="px-6 py-4 font-bold">Standard Value</th>
+                  <th className="px-6 py-4 font-bold">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 <tr>
                   <td className="px-6 py-4 text-slate-500">Export Packing</td>
-                  <td className="px-6 py-4">Compressed Bales or Cardboard Cartons</td>
+                  <td className="px-6 py-4">Inquire for packing options</td>
                 </tr>
                 <tr>
-                  <td className="px-6 py-4 text-slate-500">Container Load (40HQ)</td>
-                  <td className="px-6 py-4">Approx. 4,200 Pieces (Compressed)</td>
+                  <td className="px-6 py-4 text-slate-500">Container Load</td>
+                  <td className="px-6 py-4">Inquire for specs</td>
                 </tr>
                 <tr>
-                  <td className="px-6 py-4 text-slate-500">Main Ports</td>
-                  <td className="px-6 py-4">Jebel Ali (Dubai), Jeddah (KSA)</td>
+                  <td className="px-6 py-4 text-slate-500">Shipping</td>
+                  <td className="px-6 py-4">Export from China. Inquire for ports and schedules.</td>
                 </tr>
                 <tr>
                   <td className="px-6 py-4 text-slate-500">Certifications</td>
-                  <td className="px-6 py-4">ISO 9001, OEKO-TEX Standard 100</td>
+                  <td className="px-6 py-4">Inquire for certification documents</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div className="p-4 bg-gold/10 border border-gold/20 rounded-lg text-sm italic">
-            * Sample items can be dispatched via DHL/FedEx within 3-5 business days. Cost refundable on first bulk order.
+            Contact us to request a sample or a FOB quote by weight and specification.
           </div>
         </section>
       </div>

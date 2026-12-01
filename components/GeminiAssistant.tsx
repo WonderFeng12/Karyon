@@ -52,7 +52,7 @@ const GeminiAssistant: React.FC = () => {
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 islamic-pattern bg-opacity-5">
             {messages.length === 0 && (
               <div className="text-center text-white/50 text-sm py-10">
-                <p>Hello! How can I assist you with your Raschel Luxury wholesale inquiry today?</p>
+                <p>Hello! How can I assist you with your KARYON RETON wholesale inquiry today?</p>
               </div>
             )}
             {messages.map((m, i) => (
@@ -80,7 +80,7 @@ const GeminiAssistant: React.FC = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                placeholder="Ask about products, MOQ, ports..."
+                placeholder="Ask about products, specifications, or wholesale..."
                 className="flex-1 bg-white/5 border border-white/10 rounded-lg p-2 text-sm text-white focus:ring-gold focus:border-gold"
               />
               <button 

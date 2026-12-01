@@ -161,7 +161,7 @@ const Home: React.FC = () => {
             [
               { icon: 'public', label: t('globalExports'), value: t('countries') },
               { icon: 'palette', label: t('customDesigns'), value: t('patterns') },
-              { icon: 'factory', label: t('monthlyCapacity'), value: t('units') },
+              { icon: 'factory', label: t('directFactory'), value: t('units') },
               { icon: 'verified', label: t('qualityAssurance'), value: t('isoCertified') }
             ].map((stat, idx) => (
             <div key={idx} className="bg-white/5 border border-white/10 p-8 rounded-xl group hover:border-gold/50 transition-colors">

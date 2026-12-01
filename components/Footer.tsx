@@ -2,6 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { COMPANY_CONTACT } from '../constants';
 
 const Footer: React.FC = () => {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ const Footer: React.FC = () => {
                 <path d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor"></path>
               </svg>
             </div>
-            <h2 className="text-white text-lg font-bold serif-title">RASCHEL LUXURY</h2>
+            <h2 className="text-white text-lg font-bold serif-title">KARYON RETON</h2>
           </div>
           <p className="text-white/50 text-sm leading-relaxed">
             {t('footerDescription')}
@@ -49,17 +50,17 @@ const Footer: React.FC = () => {
         <div>
           <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-widest">{t('contactUs')}</h4>
           <ul className="space-y-4">
-            <li className="flex items-center gap-3 text-white/50 text-sm">
+            <li className="flex items-start gap-3 text-white/50 text-sm">
               <span className="material-symbols-outlined text-gold text-lg">location_on</span>
-              {t('address')}
+              {t('addressValue')}
             </li>
             <li className="flex items-center gap-3 text-white/50 text-sm">
               <span className="material-symbols-outlined text-gold text-lg">mail</span>
-              {t('email')}
+              <a className="hover:text-gold transition-colors" href={`mailto:${COMPANY_CONTACT.EMAIL}`}>{COMPANY_CONTACT.EMAIL}</a>
             </li>
             <li className="flex items-center gap-3 text-white/50 text-sm">
               <span className="material-symbols-outlined text-gold text-lg">call</span>
-              {t('phone')}
+              <a className="hover:text-gold transition-colors" href={COMPANY_CONTACT.WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{COMPANY_CONTACT.PHONE}</a>
             </li>
           </ul>
         </div>

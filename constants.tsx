@@ -95,7 +95,8 @@ export const PRODUCTS: Product[] = [
 
 export const COMPANY_CONTACT = {
   PHONE: '+86 153 1251 8637',
-  EMAIL: 'sales@karyon-reton.com'
+  EMAIL: 'sales@karyon-reton.com',
+  WHATSAPP_URL: 'https://wa.me/8615312518637'
 };
 
 export const EMAILJS_CONFIG = {

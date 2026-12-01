@@ -209,7 +209,9 @@ const Contact: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-white font-bold mb-2">{t('email')}</h3>
-                  <p className="text-white/60">{COMPANY_CONTACT.EMAIL}</p>
+                  <p className="text-white/60">
+                    <a className="hover:text-gold transition-colors" href={`mailto:${COMPANY_CONTACT.EMAIL}`}>{COMPANY_CONTACT.EMAIL}</a>
+                  </p>
                 </div>
               </div>
               
@@ -218,13 +220,25 @@ const Contact: React.FC = () => {
                   <span className="material-symbols-outlined">call</span>
                 </div>
                 <div>
-                  <h3 className="text-white font-bold mb-2">{t('phone')}</h3>
-                  <p className="text-white/60">{COMPANY_CONTACT.PHONE}</p>
+                  <h3 className="text-white font-bold mb-2">{t('phone')} / WhatsApp</h3>
+                  <p className="text-white/60">
+                    <a className="hover:text-gold transition-colors" href={COMPANY_CONTACT.WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{COMPANY_CONTACT.PHONE}</a>
+                  </p>
                 </div>
               </div>
             </div>
             </div>
             
+            <a
+              href={COMPANY_CONTACT.WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-500 text-white font-bold px-8 py-4 rounded-lg transition-all"
+            >
+              <span className="material-symbols-outlined">chat</span>
+              WhatsApp
+            </a>
+
             {/* Why Choose Us */}
             <div className="bg-white/5 border border-white/10 rounded-xl p-8 shadow-xl">
               <h2 className="text-white text-2xl font-bold serif-title mb-6">{t('whyChooseUs')}</h2>

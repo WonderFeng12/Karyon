@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
+import { COMPANY_CONTACT } from '../constants';
 
 const Header: React.FC = () => {
   const [showLanguageSelector, setShowLanguageSelector] = useState(false);
@@ -27,9 +28,9 @@ const Header: React.FC = () => {
         <div className="flex items-center gap-12">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3" style={{ backgroundColor: 'transparent' }}>
-            <img src="/image/logo.png" alt="Raschel Luxury Logo" style={{ width: '40px', height: '40px', objectFit: 'contain', backgroundColor: 'transparent', border: 'none', outline: 'none', transition: 'transform 0.3s ease' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'} />
+            <img src="/image/logo.png" alt="KARYON RETON logo" style={{ width: '40px', height: '40px', objectFit: 'contain', backgroundColor: 'transparent', border: 'none', outline: 'none', transition: 'transform 0.3s ease' }} onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'} onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'} />
             <div className="flex flex-col">
-              <h1 className="text-white text-xl font-bold leading-none tracking-tight serif-title"> LUXURY</h1>
+              <h1 className="text-white text-xl font-bold leading-none tracking-tight serif-title">KARYON RETON</h1>
             </div>
           </Link>
           
@@ -46,6 +47,15 @@ const Header: React.FC = () => {
             <span className="material-symbols-outlined text-white/50 text-xl">search</span>
             <input className="bg-transparent border-none text-sm focus:ring-0 text-white placeholder:text-white/30 w-48 lg:w-64" placeholder={t('search')} type="text"/>
           </div>
+          <a
+            href={COMPANY_CONTACT.WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-3 py-2 rounded-lg transition-all text-sm font-semibold"
+          >
+            <span className="material-symbols-outlined text-xl">chat</span>
+            <span>WhatsApp</span>
+          </a>
           <div className="flex gap-2">
             <div className="relative">
               <button 

@@ -31,20 +31,16 @@ const About: React.FC = () => {
             </p>
             <div className="grid grid-cols-2 gap-6 mt-8">
               <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
-                <div className="text-gold text-4xl font-bold mb-2">20+</div>
-                <p className="text-white/60">{t('yearsExp')}</p>
+                <p className="text-gold text-lg font-bold mb-2">{t('directFactory')}</p>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
-                <div className="text-gold text-4xl font-bold mb-2">50+</div>
-                <p className="text-white/60">{t('exportCountries')}</p>
+                <p className="text-gold text-lg font-bold mb-2">{t('customDesign')}</p>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
-                <div className="text-gold text-4xl font-bold mb-2">1000+</div>
-                <p className="text-white/60">{t('customDesignsCount')}</p>
+                <p className="text-gold text-lg font-bold mb-2">{t('countries')}</p>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-6 text-center">
-                <div className="text-gold text-4xl font-bold mb-2">200k</div>
-                <p className="text-white/60">{t('monthlyCapacityCount')}</p>
+                <p className="text-gold text-lg font-bold mb-2">{t('oemReady')}</p>
               </div>
             </div>
           </div>
@@ -53,7 +49,7 @@ const About: React.FC = () => {
             <div className="relative bg-background-dark border border-white/10 rounded-xl overflow-hidden shadow-2xl">
               <img 
                 src="/image/hero-image.jpg" 
-                alt="Raschel Luxury Manufacturing" 
+                alt="KARYON RETON manufacturing" 
                 className="w-full h-full object-cover"
               />
             </div>
