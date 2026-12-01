@@ -3,6 +3,7 @@
 Branch: `fix/mobile`  
 Worktree: `/Users/wonderfeng/claude/blanket-mobile`  
 Based on: `main` @ `1294283` (current live visual style)  
+Commit: `5001a0c9f1f0f2a50b8a7be52716dc2b33fb1d63` (`5001a0c`)  
 Not published: this branch was not pushed to GitHub or Gitee, and was not deployed.
 
 ## What changed
