@@ -28,7 +28,7 @@ const Collections: React.FC = () => {
       {/* Breadcrumbs */}
       <div className="flex items-center gap-2 mb-6 text-sm">
         <Link className="text-slate-500 hover:text-primary transition-colors" to="/">{t('home')}</Link>
-        <span className="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+        <span className="material-symbols-outlined text-[14px] text-slate-400 rtl:rotate-180">chevron_right</span>
         <span className="font-bold text-slate-900 dark:text-white">{t('collections')}</span>
       </div>
 
@@ -57,7 +57,7 @@ const Collections: React.FC = () => {
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">{t('materialType')}</p>
                 <div className="flex flex-col gap-3">
                   {['2-Ply', '1-Ply'].map(ply => (
-                    <label key={ply} className="flex items-center gap-3 cursor-pointer group">
+                    <label key={ply} className="flex items-center gap-3 cursor-pointer group min-h-11">
                       <input 
                         checked={selectedPlys.includes(ply)}
                         onChange={() => togglePly(ply)}
@@ -77,7 +77,7 @@ const Collections: React.FC = () => {
                     <button 
                       key={w}
                       onClick={() => setSelectedWeight(selectedWeight === w ? null : w)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${selectedWeight === w ? 'bg-primary text-white' : 'bg-slate-100 dark:bg-[#243647]'}`}
+                      className={`px-3 py-2 min-h-11 rounded-lg text-xs font-bold transition-colors ${selectedWeight === w ? 'bg-primary text-white' : 'bg-slate-100 dark:bg-[#243647]'}`}
                     >
                       {w}
                     </button>
@@ -87,7 +87,7 @@ const Collections: React.FC = () => {
             </div>
             <button 
               onClick={() => {setSelectedPlys([]); setSelectedWeight(null);}}
-              className="w-full py-3 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="w-full py-3 min-h-11 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
               {t('resetAllFilters')}
             </button>
@@ -123,7 +123,7 @@ const Collections: React.FC = () => {
             {filteredProducts.map(product => (
               <Link to={`/product/${product.id}`} key={product.id} className="group relative bg-white dark:bg-[#1a2632] rounded-xl overflow-hidden border border-gold/20 hover:border-gold transition-all duration-300 shadow-sm hover:shadow-xl">
                 {product.bestSeller && (
-                  <div className="absolute top-4 left-4 z-10">
+                  <div className="absolute top-4 start-4 z-10">
                     <span className="px-3 py-1 bg-accent-crimson text-white text-[10px] font-black uppercase tracking-widest rounded-sm">{t('bestSeller')}</span>
                   </div>
                 )}
@@ -141,7 +141,7 @@ const Collections: React.FC = () => {
                       <span className="material-symbols-outlined text-[16px]">scale</span> {product.weight}
                     </div>
                   </div>
-                  <button className="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                  <button className="w-full flex items-center justify-center gap-2 py-3 min-h-11 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
                     {t('inquiryNow')}
                     <span className="material-symbols-outlined text-[18px]">send</span>
                   </button>

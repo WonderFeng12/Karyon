@@ -23,9 +23,9 @@ const ProductDetail: React.FC = () => {
       {/* Breadcrumbs */}
       <div className="flex items-center gap-2 mb-6 text-sm">
         <Link className="text-slate-500 hover:text-primary transition-colors" to="/">Catalog</Link>
-        <span className="material-symbols-outlined text-xs text-slate-400">chevron_right</span>
+        <span className="material-symbols-outlined text-xs text-slate-400 rtl:rotate-180">chevron_right</span>
         <Link className="text-slate-500 hover:text-primary transition-colors" to="/collections">Premium Blankets</Link>
-        <span className="material-symbols-outlined text-xs text-slate-400">chevron_right</span>
+        <span className="material-symbols-outlined text-xs text-slate-400 rtl:rotate-180">chevron_right</span>
         <span className="text-gold font-semibold uppercase tracking-wider text-xs">{product.name}</span>
       </div>
 
@@ -33,7 +33,7 @@ const ProductDetail: React.FC = () => {
         {/* Left: Gallery */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="relative group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-surface-dark aspect-[4/3] shadow-2xl">
-            <div className="absolute top-4 left-4 bg-gold text-black font-bold px-3 py-1 rounded text-xs z-10">PREMIUM QUALITY</div>
+            <div className="absolute top-4 start-4 bg-gold text-black font-bold px-3 py-1 rounded text-xs z-10">PREMIUM QUALITY</div>
             <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src={product.image} alt={product.name}/>
           </div>
           {/* Thumbnails */}
@@ -86,7 +86,7 @@ const ProductDetail: React.FC = () => {
           </div>
 
           <div className="flex flex-col gap-3 pt-4">
-            <Link to="/contact" className="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transition-all flex items-center justify-center gap-2">
+            <Link to="/contact" className="w-full bg-primary text-white py-4 min-h-11 rounded-xl font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transition-all flex items-center justify-center gap-2">
               <span className="material-symbols-outlined">request_quote</span>
               Inquiry for Wholesale Price
             </Link>
@@ -95,12 +95,12 @@ const ProductDetail: React.FC = () => {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 border border-slate-300 dark:border-slate-700 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="flex-1 border border-slate-300 dark:border-slate-700 py-3 min-h-11 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
                 <span className="material-symbols-outlined text-green-500">chat</span>
                 WhatsApp
               </a>
-              <Link to="/collections" className="flex-1 border border-slate-300 dark:border-slate-700 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              <Link to="/collections" className="flex-1 border border-slate-300 dark:border-slate-700 py-3 min-h-11 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                 <span className="material-symbols-outlined text-slate-500">download</span>
                 Full Catalog
               </Link>

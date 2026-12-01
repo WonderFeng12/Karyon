@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 const About: React.FC = () => {
   const { t } = useTranslation();
   return (
-    <div className="min-h-[800px] py-20 px-6 lg:px-20">
+    <div className="min-h-[800px] py-10 sm:py-20 px-4 sm:px-6 lg:px-20">
       <div className="max-w-[1440px] mx-auto">
         {/* Page Header */}
         <div className="text-center mb-16">

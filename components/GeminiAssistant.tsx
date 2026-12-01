@@ -29,7 +29,7 @@ const GeminiAssistant: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[60]">
+    <div className="hidden md:block fixed bottom-6 end-6 z-[60]">
       {!isOpen && (
         <button 
           onClick={() => setIsOpen(true)}

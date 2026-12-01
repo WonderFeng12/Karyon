@@ -8,7 +8,11 @@ import emailjs from '@emailjs/browser';
 const Home: React.FC = () => {
   const [currentProduct, setCurrentProduct] = useState(0);
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRtl = (i18n.language || 'en').startsWith('ar');
+  const heroOverlay = isRtl
+    ? 'linear-gradient(to left, rgba(17, 25, 33, 0.9) 0%, rgba(17, 25, 33, 0.4) 50%, rgba(17, 25, 33, 0.1) 100%)'
+    : 'linear-gradient(to right, rgba(17, 25, 33, 0.9) 0%, rgba(17, 25, 33, 0.4) 50%, rgba(17, 25, 33, 0.1) 100%)';
   
   // Form state for partner inquiry
   const [companyName, setCompanyName] = useState('');
@@ -84,7 +88,7 @@ const Home: React.FC = () => {
       {/* Hero Section - Image Carousel */}
       <section className="relative w-full">
         <div className="max-w-[1440px] mx-auto lg:p-6">
-          <div className="relative min-h-[600px] overflow-hidden rounded-xl">
+          <div className="relative min-h-[420px] sm:min-h-[520px] lg:min-h-[600px] overflow-hidden rounded-xl">
             {[
               {
               image: '/image/hero-image.jpg',
@@ -107,32 +111,32 @@ const Home: React.FC = () => {
             ].map((slide, index) => (
               <div 
                 key={index}
-                className={`absolute inset-0 min-h-[600px] flex items-center transition-opacity duration-1000 ${index === currentHeroSlide ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute inset-0 min-h-[420px] sm:min-h-[520px] lg:min-h-[600px] flex items-center transition-opacity duration-1000 ${index === currentHeroSlide ? 'opacity-100' : 'opacity-0'}`}
               >
                 <div 
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
                   style={{ 
-                    backgroundImage: `linear-gradient(to right, rgba(17, 25, 33, 0.9) 0%, rgba(17, 25, 33, 0.4) 50%, rgba(17, 25, 33, 0.1) 100%), url('${slide.image}')` 
+                    backgroundImage: `${heroOverlay}, url('${slide.image}')` 
                   }}
                 ></div>
                 <div className="absolute inset-0 islamic-pattern opacity-10"></div>
-                <div className="relative z-10 px-8 lg:px-20 max-w-3xl">
+                <div className="relative z-10 px-5 sm:px-8 lg:px-20 max-w-3xl py-10 sm:py-0">
                   <div className="inline-block px-3 py-1 bg-gold/20 border border-gold/40 rounded-full mb-6">
                     <span className="text-gold text-xs font-bold uppercase tracking-widest">Premium Export Quality</span>
                   </div>
-                  <h2 className="text-white text-5xl lg:text-7xl font-bold leading-tight serif-title mb-6">
-                    <span className="whitespace-nowrap">{slide.title}</span>
+                  <h2 className="text-white text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight serif-title mb-6">
+                    <span className="block">{slide.title}</span>
                     <div className="text-gold italic">{slide.subtitle}</div>
                   </h2>
-                  <p className="text-white/80 text-lg lg:text-xl max-w-xl mb-10 leading-relaxed">
+                  <p className="text-white/80 text-base sm:text-lg lg:text-xl max-w-xl mb-8 sm:mb-10 leading-relaxed">
                     {slide.description}
                   </p>
-                  <div className="flex flex-wrap gap-4">
-                    <Link to="/contact" className="bg-primary hover:bg-primary/90 text-white text-lg font-bold px-8 py-4 rounded-lg flex items-center gap-2 transition-transform active:scale-95 shadow-xl shadow-primary/20">
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+                    <Link to="/contact" className="bg-primary hover:bg-primary/90 text-white text-base sm:text-lg font-bold px-6 sm:px-8 py-3 sm:py-4 min-h-11 rounded-lg inline-flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-xl shadow-primary/20">
                       {t('wholesaleInquiries')}
-                      <span className="material-symbols-outlined">arrow_forward</span>
+                      <span className="material-symbols-outlined rtl:rotate-180">arrow_forward</span>
                     </Link>
-                    <Link to="/collections" className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 text-lg font-bold px-8 py-4 rounded-lg transition-all">
+                    <Link to="/collections" className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 text-base sm:text-lg font-bold px-6 sm:px-8 py-3 sm:py-4 min-h-11 rounded-lg inline-flex items-center justify-center transition-all">
                       {t('viewCollection')}
                     </Link>
                   </div>
@@ -181,7 +185,7 @@ const Home: React.FC = () => {
       <section className="py-20 bg-white/5 relative">
         <div className="absolute inset-0 islamic-pattern opacity-5 pointer-events-none"></div>
         <div className="max-w-[1440px] mx-auto px-6 lg:px-20 relative z-10">
-          <div className="flex justify-between items-end mb-12">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-12">
             <div>
               <h3 className="text-gold text-sm font-bold uppercase tracking-[0.3em] mb-4">{t('ourCatalog')}</h3>
               <h2 className="text-white text-4xl font-bold serif-title">{t('productCategories')}</h2>
@@ -213,7 +217,7 @@ const Home: React.FC = () => {
 
       {/* B2B Trust / CTA Section */}
       <section className="py-24 px-6 lg:px-20 max-w-[1440px] mx-auto overflow-hidden">
-        <div className="bg-primary rounded-2xl p-12 lg:p-20 relative overflow-hidden">
+        <div className="bg-primary rounded-2xl p-6 sm:p-12 lg:p-20 relative overflow-hidden">
           <div className="absolute right-0 top-0 w-1/3 h-full opacity-10 pointer-events-none">
             <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
               <pattern height="10" id="grid" patternUnits="userSpaceOnUse" width="10">
@@ -223,10 +227,10 @@ const Home: React.FC = () => {
             </svg>
           </div>
           <div className="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
-            <div className="max-w-2xl text-center lg:text-left">
+            <div className="max-w-2xl text-center lg:text-start">
               <h2 className="text-white text-4xl lg:text-5xl font-bold serif-title mb-6 leading-tight">{t('scaleBusiness')}</h2>
               <p className="text-white/80 text-lg mb-8">{t('b2bDescription')}</p>
-              <div className="flex flex-wrap justify-center lg:justify-start gap-10">
+              <div className="flex flex-wrap justify-center lg:justify-start gap-6 sm:gap-10">
                 <div className="flex items-center gap-3">
                   <span className="material-symbols-outlined text-gold">verified</span>
                   <span className="text-white text-sm font-bold">{t('oemReady')}</span>
@@ -274,7 +278,7 @@ const Home: React.FC = () => {
                   required
                 ></textarea>
                 <button 
-                  className="w-full bg-gold text-background-dark font-bold py-3 rounded-lg hover:bg-gold/90 transition-all uppercase tracking-widest text-xs" 
+                  className="w-full bg-gold text-background-dark font-bold py-3 min-h-11 rounded-lg hover:bg-gold/90 transition-all uppercase tracking-widest text-xs" 
                   type="submit"
                   disabled={isSubmitting}
                 >

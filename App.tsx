@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -8,10 +8,25 @@ import Collections from './views/Collections';
 import ProductDetail from './views/ProductDetail';
 import Contact from './views/Contact';
 import About from './views/About';
-import LogoTest from './views/LogoTest';
 import GeminiAssistant from './components/GeminiAssistant';
+import WhatsAppFab from './components/WhatsAppFab';
+import i18n from './i18n';
+
+const applyDocumentLanguage = (lng: string) => {
+  const lang = (lng || 'en').split('-')[0];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+};
 
 const App: React.FC = () => {
+  useEffect(() => {
+    applyDocumentLanguage(i18n.language);
+    i18n.on('languageChanged', applyDocumentLanguage);
+    return () => {
+      i18n.off('languageChanged', applyDocumentLanguage);
+    };
+  }, []);
+
   return (
     <Router>
       <div className="min-h-screen flex flex-col bg-background-light dark:bg-background-dark transition-colors duration-300">
@@ -26,6 +41,7 @@ const App: React.FC = () => {
           </Routes>
         </main>
         <Footer />
+        <WhatsAppFab />
         <GeminiAssistant />
       </div>
     </Router>

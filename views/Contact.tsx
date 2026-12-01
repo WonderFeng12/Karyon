@@ -64,7 +64,7 @@ const Contact: React.FC = () => {
   };
   
   return (
-    <div className="min-h-[800px] py-20 px-6 lg:px-20">
+    <div className="min-h-[800px] py-10 sm:py-20 px-4 sm:px-6 lg:px-20">
       <div className="max-w-[1440px] mx-auto">
         {/* Page Header */}
         <div className="text-center mb-16">
@@ -233,7 +233,7 @@ const Contact: React.FC = () => {
               href={COMPANY_CONTACT.WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-500 text-white font-bold px-8 py-4 rounded-lg transition-all"
+              className="flex items-center justify-center gap-2 w-full min-h-11 bg-green-600 hover:bg-green-500 text-white font-bold px-8 py-4 rounded-lg transition-all"
             >
               <span className="material-symbols-outlined">chat</span>
               WhatsApp
