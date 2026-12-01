@@ -31,7 +31,7 @@ const App: React.FC = () => {
     <Router>
       <div className="min-h-screen flex flex-col bg-background-light dark:bg-background-dark transition-colors duration-300">
         <Header />
-        <main className="flex-grow">
+        <main className="flex-grow pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/collections" element={<Collections />} />

@@ -3,11 +3,11 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>KARYON RETON | Raschel Blanket Manufacturer</title>
     <meta name="description" content="KARYON RETON is a Chinese Raschel blanket manufacturer offering factory-direct wholesale to the Middle East and Africa. OEM/ODM available.">
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <script>
         tailwind.config = {
@@ -38,6 +38,22 @@
         }
         .serif-title {
             font-family: 'Playfair Display', serif;
+        }
+        /* Arabic-capable typography: Playfair/Manrope lack Arabic glyphs. */
+        html[lang="ar"],
+        html[lang="ar"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        html[lang="ar"] .font-display,
+        html[lang="ar"] .font-serif,
+        html[lang="ar"] .serif-title {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Clear the mobile WhatsApp FAB so last content can scroll above it. */
+        @media (max-width: 767px) {
+            html {
+                scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+            }
         }
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;

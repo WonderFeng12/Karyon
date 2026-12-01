@@ -35,3 +35,8 @@ The visual design of the current live site is unchanged (dark header/footer, gol
 ## Out of scope on this branch
 
 BrowserRouter, local Tailwind build, sitemap/robots, analytics, inquiry-product prefill, catalog PDF, and the new visual redesign stay on `redesign/v2` in `/Users/wonderfeng/claude/blanket`.
+
+## Pre-publish fixes
+
+1. **Arabic typography.** Load Cairo from Google Fonts. When `document.documentElement.lang` is `ar`, body text and `.serif-title` / `.font-display` / `.font-serif` use Cairo instead of Playfair Display or Manrope, which lack Arabic glyphs. English and Chinese keep the original fonts. Existing RTL behavior is unchanged.
+2. **WhatsApp FAB clearance.** On small screens, the app main area and footer get extra bottom padding plus `safe-area-inset-bottom`, and `scroll-padding-bottom` is set so text, form fields, and key buttons can sit above the always-visible WhatsApp button. The FAB itself is also offset by the iOS safe area. The button is not removed.

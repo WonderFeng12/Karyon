@@ -7,7 +7,7 @@ import { COMPANY_CONTACT } from '../constants';
 const Footer: React.FC = () => {
   const { t } = useTranslation();
   return (
-    <footer className="bg-background-dark border-t border-white/10 py-16 px-6 lg:px-20 pb-28 md:pb-16">
+    <footer className="bg-background-dark border-t border-white/10 py-16 px-6 lg:px-20 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] md:pb-16">
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         <div className="space-y-6">
           <div className="flex items-center gap-3">
